@@ -27,22 +27,27 @@ async function loadProducts() {
             priceText = "£" + product.price.toFixed(2);
         }
 
-        const colours = product.type === "custom"
-            ? ""
-            : `
-            <label>Colour</label>
+const colours = product.type === "custom"
+    ? ""
+    : `
+    <label>Colour</label>
 
-            <select id="colour-${doc.id}" class="colour-select">
+    <select id="colour-${doc.id}" class="colour-select">
 
-                <option value="Green">🟢 Green</option>
-                <option value="Red">🔴 Red</option>
-                <option value="Purple">🟣 Purple</option>
-                <option value="Pink">🩷 Pink</option>
-                <option value="Turquoise">🩵 Turquoise</option>
-                <option value="Black">⚫ Black (Limited)</option>
+        ${product.colours.map(colour => `
+            <option value="${colour}">
+                ${colour === "Green" ? "🟢" :
+                  colour === "Red" ? "🔴" :
+                  colour === "Purple" ? "🟣" :
+                  colour === "Pink" ? "🩷" :
+                  colour === "Turquoise" ? "🩵" :
+                  colour === "Black" ? "⚫" : ""}
+                ${colour}${colour === "Black" ? " (Limited)" : ""}
+            </option>
+        `).join("")}
 
-            </select>
-            `;
+    </select>
+    `;
 
         productsContainer.innerHTML += `
 

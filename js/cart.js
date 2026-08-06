@@ -33,13 +33,13 @@ cart.push({
     quantity:1
 
 });
-        });
+        }
 
     }
 
     saveCart();
 
-};
+
 
 window.openCart = ()=>{
 
